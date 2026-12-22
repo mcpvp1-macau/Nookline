@@ -1,0 +1,12 @@
+services:
+  panel:
+    user: "${NOOKLINE_UID:?Run sh deploy/init.sh}:${NOOKLINE_GID:?Run sh deploy/init.sh}"
+    environment:
+      NOOKLINE_HA_SOURCE: api
+      NOOKLINE_HA_URL: "${NOOKLINE_HA_URL:-http://host.docker.internal:8123}"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./.local/settings:/settings:ro
+      - ./.local/records:/records:ro
+      - ./.local/secrets:/secrets:ro

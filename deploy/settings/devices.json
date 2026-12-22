@@ -1,0 +1,87 @@
+[
+  {
+    "id": "indoor",
+    "label": "蓝牙温湿度计",
+    "room": "室内",
+    "kind": "climate_sensor",
+    "metrics": [
+      {
+        "key": "temperature",
+        "label": "温度",
+        "kind": "temperature",
+        "unit": "°C",
+        "entity": "sensor.indoor_temperature",
+        "history": [
+          "raw",
+          "hour"
+        ]
+      },
+      {
+        "key": "humidity",
+        "label": "相对湿度",
+        "kind": "humidity",
+        "unit": "%",
+        "entity": "sensor.indoor_humidity",
+        "history": [
+          "raw",
+          "hour"
+        ]
+      },
+      {
+        "key": "battery",
+        "label": "电池",
+        "kind": "battery",
+        "unit": "%",
+        "entity": "sensor.indoor_battery",
+        "history": [
+          "raw"
+        ]
+      },
+      {
+        "key": "voltage",
+        "label": "电压",
+        "kind": "voltage",
+        "unit": "V",
+        "entity": "sensor.indoor_voltage",
+        "history": [
+          "raw"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "scale",
+    "label": "蓝牙体脂秤",
+    "kind": "scale",
+    "metrics": [
+      {
+        "key": "weight",
+        "label": "体重",
+        "kind": "mass",
+        "unit": "kg",
+        "source": "weigh_ins",
+        "history": [
+          "raw"
+        ]
+      },
+      {
+        "key": "stabilized",
+        "label": "称重稳定",
+        "kind": "binary",
+        "entity": "binary_sensor.scale_stabilized"
+      },
+      {
+        "key": "impedance",
+        "label": "阻抗",
+        "kind": "impedance",
+        "unit": "Ω",
+        "entity": "sensor.scale_impedance"
+      }
+    ]
+  },
+  {
+    "id": "gateway",
+    "label": "ESP32 蓝牙代理",
+    "kind": "gateway"
+  }
+]

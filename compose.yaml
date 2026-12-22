@@ -1,0 +1,27 @@
+name: nookline-community
+services:
+  panel:
+    build:
+      context: ./services/panel
+      additional_contexts:
+        web: ./apps/web
+    restart: unless-stopped
+    environment:
+      NOOKLINE_HA_SOURCE: demo
+    ports:
+      - "127.0.0.1:${NOOKLINE_PORT:-8910}:8000"
+    volumes:
+      - ./deploy/settings:/settings:ro
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/readyz', timeout=6).close()"]
+      interval: 20s
+      start_interval: 2s
+      timeout: 8s
+      start_period: 15s
+      retries: 3
+    logging:
+      driver: local
+      options: {max-size: "5m", max-file: "2"}

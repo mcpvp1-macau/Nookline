@@ -1,0 +1,10 @@
+*
+!index.html
+!tsconfig.json
+!package.json
+!package-lock.json
+!vite.config.ts
+!src/
+!public/
+**/.DS_Store
+**/.env*

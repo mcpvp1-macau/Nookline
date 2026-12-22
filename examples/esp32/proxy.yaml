@@ -1,0 +1,31 @@
+esphome:
+  name: nookline-proxy
+  friendly_name: Nookline Bluetooth Proxy
+
+esp32:
+  variant: esp32s3
+  flash_size: 16MB
+  framework:
+    type: esp-idf
+
+logger:
+  hardware_uart: UART0
+
+wifi:
+  reboot_timeout: 0s
+  ap:
+    ssid: Nookline BLE Setup
+    password: !secret proxy_setup_password
+
+improv_serial:
+
+captive_portal:
+
+api:
+  encryption:
+    key: !secret proxy_api_key
+  reboot_timeout: 0s
+
+esp32_ble_tracker:
+
+bluetooth_proxy:
